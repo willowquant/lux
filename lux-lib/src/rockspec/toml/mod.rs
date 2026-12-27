@@ -16,8 +16,8 @@ mod remote;
 mod render;
 mod validate;
 
-pub use self::gen::{GenerateSourceError, GenerateVersionError};
 pub(crate) use self::gen::RockSourceTemplate;
+pub use self::gen::{GenerateSourceError, GenerateVersionError};
 pub use local::Local;
 pub use partial::{Partial, RunSpec};
 pub use remote::Remote;
@@ -1102,9 +1102,7 @@ type = "builtin"
         assert_eq!(windows.archive_name, Some("my-package-1.0.0.tar.gz".into()));
         assert_eq!(windows.unpack_dir, Some("my-package-1.0.0".into()));
 
-        let macosx = remote
-            .source()
-            .get(&rockspec::platform::Identifier::MacOSX);
+        let macosx = remote.source().get(&rockspec::platform::Identifier::MacOSX);
         assert_eq!(
             macosx.source_spec,
             rockspec::source::Spec::Git(git::Source {

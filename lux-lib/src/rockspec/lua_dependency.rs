@@ -243,9 +243,7 @@ pub enum Kind<T> {
 #[cfg(test)]
 mod tests {
     use crate::rockspec::{
-        self,
-        platform::PartialOverride,
-        toml::lua_dependency::parse_map_to_dependency_vec_opt,
+        self, platform::PartialOverride, toml::lua_dependency::parse_map_to_dependency_vec_opt,
     };
     use crate::{git, package};
 
